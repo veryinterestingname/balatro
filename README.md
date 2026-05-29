@@ -30,3 +30,18 @@ A mod for [Balatro](https://www.playbalatro.com/) by Ari Hallak that adds 15 new
 | **Double Down** | X2 Mult if the same hand type is played twice in one round. |
 | **Magpie** | Earn $1 when selling any card or Joker. +1 Mult per $5 earned from selling. |
 | **The Hermit** | +300 Chips if only 1 card is played. |
+
+
+
+## reflection :
+
+going into this project i had never written lua before so getting comfortable with the syntax was a challenge. Lua is simpler than most languages I used, since it has no classes, dynamic typing, etc. The biggest adjustment was getting used to tables as the universal data structure and having self in a method not be implicit like in python or java
+
+i built this on the steammodded framework and used the official steammodded wiki as my main resource. I also read other mods' source code on github to see how people actually used steammodded in practice.
+
+The most important function i used is SMODS.joker{} which defines everything about a joker such as its name, art, rarity, cost, etc., as well as its calculate function.
+the calculate(self, card, context) function is how every joker's actual gameplay works. I also used context table to know when to call the jokers.
+
+Two balatro engine functions i used heavily were G.E_MANAGER:add_event(Event({...})) to add deferred actions, like glass cannon destroying itself after the round ends without crashing, and card_eval_status_text() for displaying floating feedback text when a joker activates.
+
+One mistake I made was using syntax for an old steammodded version at first, which used a header comment instead of a json file, so the newer steammodded didn't detect my mod, but I fixed that fairly easily, by just adding the json file.
