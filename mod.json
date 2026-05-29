@@ -1,0 +1,10 @@
+{
+    "id": "JokerBonanza",
+    "name": "Joker Bonanza",
+    "author": ["Ari Hallak"],
+    "description": "Adds 15 unique new Jokers with wild and creative effects.",
+    "prefix": "jb",
+    "main_file": "JokerBonanza.lua",
+    "version": "1.0.0",
+    "badge_colour": "4f2682"
+}
